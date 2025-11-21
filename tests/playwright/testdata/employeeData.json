@@ -1,0 +1,16 @@
+{
+  "validEmployee": {
+    "Name": "AutoEmp_Test",
+    "Salary": 50000,
+    "DurationWorked": 12,
+    "Grade": 2,
+    "Email": "autoemp_test@example.com"
+  },
+  "xssPayload": {
+    "Name": "<script>alert(1)</script>",
+    "Salary": 1000,
+    "DurationWorked": 1,
+    "Grade": 1,
+    "Email": "xss@example.com"
+  }
+}

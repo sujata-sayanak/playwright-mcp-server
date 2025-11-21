@@ -1,0 +1,177 @@
+[
+  {
+    "testId": "EA-HOME-001",
+    "title": "Home page load & content",
+    "preconditions": [],
+    "steps": [
+      "Navigate to http://eaapp.somee.com/",
+      "Verify banner image and top navigation links: Home, About, Employee List, Register, Login",
+      "Verify footer text present"
+    ],
+    "expected": "Page loads successfully, banner image visible, navigation and footer present",
+    "priority": "P2",
+    "tags": ["smoke","accessibility"]
+  },
+  {
+    "testId": "EA-ABOUT-001",
+    "title": "About page content",
+    "preconditions": [],
+    "steps": [
+      "Navigate to /Home/About",
+      "Verify about text describing the app",
+      "Verify navigation links work"
+    ],
+    "expected": "About content visible and links functional",
+    "priority": "P3",
+    "tags": ["regression"]
+  },
+  {
+    "testId": "EA-AUTH-001",
+    "title": "Register valid user",
+    "preconditions": ["Username not already registered"],
+    "steps": [
+      "Open Register page",
+      "Enter unique UserName, Password, Confirm password (same), valid Email",
+      "Click Register"
+    ],
+    "expected": "Registration succeeds and user can log in",
+    "priority": "P1",
+    "tags": ["smoke","regression"],
+    "data": {"UserName":"AutoUser_<ts>","Password":"P@ssw0rd1","Email":"autouser_<ts>@example.com"}
+  },
+  {
+    "testId": "EA-AUTH-002",
+    "title": "Register negative validations",
+    "preconditions": [],
+    "steps": [
+      "Open Register page",
+      "Attempt register with missing fields",
+      "Attempt register with mismatched passwords",
+      "Attempt register with invalid email 'invalid-email'",
+      "Attempt register with duplicate username"
+    ],
+    "expected": "Appropriate validation errors shown; duplicate username rejected",
+    "priority": "P1",
+    "tags": ["regression","security"]
+  },
+  {
+    "testId": "EA-AUTH-003",
+    "title": "Login valid credentials",
+    "preconditions": ["Valid account exists"],
+    "steps": [
+      "Open Login page",
+      "Enter valid UserName and Password",
+      "Click Log in"
+    ],
+    "expected": "User authenticated and redirected (home or employee list)",
+    "priority": "P1",
+    "tags": ["smoke"]
+  },
+  {
+    "testId": "EA-AUTH-004",
+    "title": "Login invalid credentials",
+    "preconditions": [],
+    "steps": [
+      "Open Login page",
+      "Try incorrect password",
+      "Try SQL-like payload in username ' OR '1'='1",
+      "Verify error messages"
+    ],
+    "expected": "Login rejected; generic error; no stack trace or leaked data",
+    "priority": "P1",
+    "tags": ["security"]
+  },
+  {
+    "testId": "EA-EMP-001",
+    "title": "Employee list rendering",
+    "preconditions": [],
+    "steps": [
+      "Navigate to /Employee",
+      "Verify Search input and table headers: Name, Salary, DurationWorked, Grade, Email, Actions",
+      "Verify multiple rows load"
+    ],
+    "expected": "Employee table renders with rows and no JS errors",
+    "priority": "P1",
+    "tags": ["smoke","performance"]
+  },
+  {
+    "testId": "EA-EMP-002",
+    "title": "Search behavior",
+    "preconditions": ["Employee data exists"],
+    "steps": [
+      "Enter partial name (e.g., 'John') in Search",
+      "Trigger search (Enter or button)",
+      "Verify table shows matching rows only"
+    ],
+    "expected": "Filtered rows shown; empty state displayed when no matches",
+    "priority": "P1",
+    "tags": ["regression"]
+  },
+  {
+    "testId": "EA-EMP-006",
+    "title": "Edit employee (happy path)",
+    "preconditions": ["At least one employee exists"],
+    "steps": [
+      "Click Edit on a row",
+      "Modify a field (Salary)",
+      "Click Save/Update",
+      "Verify change persisted in list"
+    ],
+    "expected": "Form pre-fills and updates persist; success message shown",
+    "priority": "P1",
+    "tags": ["regression"]
+  },
+  {
+    "testId": "EA-EMP-008",
+    "title": "Delete employee",
+    "preconditions": ["At least one employee exists"],
+    "steps": [
+      "Click Delete on a row",
+      "Confirm deletion",
+      "Verify the row is removed from list"
+    ],
+    "expected": "Record deleted and success message displayed; cancel retains record",
+    "priority": "P1",
+    "tags": ["regression"]
+  },
+  {
+    "testId": "EA-EMP-010",
+    "title": "Create valid employee",
+    "preconditions": [],
+    "steps": [
+      "Navigate to /Employee/Create",
+      "Fill Name, Salary, DurationWorked, Grade, Email",
+      "Click Create",
+      "Verify redirect to /Employee and new row present"
+    ],
+    "expected": "New employee saved and visible in list",
+    "priority": "P1",
+    "tags": ["smoke","regression"],
+    "data": {"Name":"AutoEmp_<ts>","Salary":50000,"DurationWorked":12,"Grade":2,"Email":"autoemp_<ts>@example.com"}
+  },
+  {
+    "testId": "EA-SEC-001",
+    "title": "XSS injection test",
+    "preconditions": [],
+    "steps": [
+      "Attempt to create or edit employee with Name containing '<script>alert(1)</script>'",
+      "Save and view list"
+    ],
+    "expected": "No script executes; input sanitized or encoded",
+    "priority": "P1",
+    "tags": ["security"]
+  },
+  {
+    "testId": "EA-A11Y-001",
+    "title": "Accessibility: labels and alt text",
+    "preconditions": [],
+    "steps": [
+      "Inspect form inputs for associated labels",
+      "Inspect images for alt attributes",
+      "Run basic axe checks"
+    ],
+    "expected": "Inputs have labels and images have alt text; basic a11y checks pass",
+    "priority": "P2",
+    "tags": ["accessibility"]
+  }
+]
